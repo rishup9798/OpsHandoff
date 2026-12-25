@@ -1,0 +1,16 @@
+{
+  "name": "opshandoff",
+  "version": "1.0.0",
+  "private": true,
+  "description": "DevOps shift handover and incident continuity platform (MERN)",
+  "scripts": {
+    "install:all": "npm install --prefix server && npm install --prefix client",
+    "server": "npm run dev --prefix server",
+    "client": "npm run dev --prefix client",
+    "seed": "npm run seed --prefix server",
+    "test": "npm test --prefix server",
+    "build": "npm run build --prefix client",
+    "test:e2e:install": "npm install --prefix e2e && npm run setup --prefix e2e",
+    "test:e2e": "npm test --prefix e2e"
+  }
+}
