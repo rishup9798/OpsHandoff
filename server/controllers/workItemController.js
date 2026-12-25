@@ -100,6 +100,9 @@ export function createWorkItemController({ Model, type, doneStatus, doneField, f
 
     async update(req, res) {
       const item = await findOr404(req);
+      if (!(await isActiveDepartment(item.companyId, item.departmentId))) {
+        throw new AppError(403, 'This department is archived and does not allow work updates');
+      }
       const { handoverId, departmentId, ...fields } = req.body;
       if (departmentId && departmentId !== String(item.departmentId)) {
         throw new AppError(400, `The department of a ${label} cannot be changed`);

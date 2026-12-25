@@ -122,6 +122,24 @@ describe('archived departments and inactive companies', () => {
     assert.equal((await api('POST', '/incidents', { as: 'boss', body: incidentBody('Admin one') })).status, 403);
   });
 
+  test('cannot update an incident after its department is archived', async () => {
+    const before = (await api('POST', '/incidents', { as: 'alice', body: incidentBody('Before archive') })).data;
+    await archive();
+    const update = await api('PATCH', `/incidents/${before._id}`, { as: 'alice', body: { title: 'After archive' } });
+    assert.equal(update.status, 403);
+    const unchanged = await api('GET', `/incidents/${before._id}`, { as: 'alice' });
+    assert.equal(unchanged.data.title, 'Before archive');
+  });
+
+  test('cannot update a task after its department is archived', async () => {
+    const before = (await api('POST', '/tasks', { as: 'alice', body: taskBody('Before archive') })).data;
+    await archive();
+    const update = await api('PATCH', `/tasks/${before._id}`, { as: 'alice', body: { title: 'After archive' } });
+    assert.equal(update.status, 403);
+    const unchanged = await api('GET', `/tasks/${before._id}`, { as: 'alice' });
+    assert.equal(unchanged.data.title, 'Before archive');
+  });
+
   test('a submitted handover in an archived department cannot be accepted', async () => {
     const { handover } = await submitted();
     await archive();
